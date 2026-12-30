@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8efeb">
+  <meta name="description" content="A place for memories, moments, and everything in between. Welcome to The Montanios.">
+  <title>The Montanios</title>
+  <style>
+    :root {
+      --blush: #dfafb2;
+      --blush-deep: #9b6d70;
+      --rose: #c98f91;
+      --sage: #899879;
+      --sage-dark: #647557;
+      --ivory: #f3f4eb;
+      --paper: #faf9f1;
+      --ink: #755653;
+      --muted: #93817a;
+      --line: rgba(125, 133, 105, .55);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 15%, rgba(223,175,178,.38), transparent 34rem),
+        radial-gradient(ellipse at 88% 86%, rgba(137,152,121,.32), transparent 34rem),
+        linear-gradient(135deg, #f1f2e8, #fbf4ef 55%, #edf0e5);
+      font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    }
+
+    .page {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100svh;
+      overflow: hidden;
+      padding: clamp(3rem, 8vw, 6.5rem) 1.25rem 3rem;
+    }
+
+    .paper {
+      position: relative;
+      width: min(100%, 900px);
+      min-height: min(790px, calc(100svh - 3rem));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: clamp(4.5rem, 10vw, 7rem) clamp(1.25rem, 7vw, 5rem);
+      background: rgba(250, 249, 241, .86);
+      border: 1px solid rgba(120, 139, 104, .48);
+      box-shadow: 0 18px 65px rgba(91, 111, 78, .10);
+    }
+
+    .paper::before, .paper::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(120, 139, 104, .34);
+      pointer-events: none;
+    }
+
+    .paper::after {
+      inset: 17px;
+      border-color: rgba(201, 143, 145, .34);
+    }
+
+    .floral {
+      position: absolute;
+      z-index: -1;
+      width: clamp(190px, 34vw, 390px);
+      opacity: 1;
+      pointer-events: none;
+    }
+
+    .floral.top-left {
+      top: -8px;
+      left: -18px;
+    }
+
+    .floral.bottom-right {
+      right: -20px;
+      bottom: -18px;
+      transform: rotate(180deg);
+    }
+
+    .floral.top-right {
+      width: clamp(100px, 18vw, 190px);
+      right: 4%;
+      top: 13%;
+      opacity: .5;
+      transform: rotate(28deg);
+    }
+
+    .floral.bottom-left {
+      width: clamp(100px, 18vw, 190px);
+      left: 3%;
+      bottom: 12%;
+      opacity: .48;
+      transform: rotate(205deg);
+    }
+
+    .eyebrow {
+      margin: 0 0 1.35rem;
+      color: var(--sage-dark);
+      font: 600 .68rem/1.4 Arial, sans-serif;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      width: min(100%, 430px);
+      margin: 0 auto 1.5rem;
+      color: var(--sage);
+    }
+
+    .ornament::before, .ornament::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--line);
+    }
+
+    .ornament svg {
+      width: 43px;
+      height: 28px;
+      flex: 0 0 auto;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--sage-dark);
+      font-size: clamp(3.1rem, 10vw, 6.7rem);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .98;
+    }
+
+    .title-rule {
+      width: min(76%, 560px);
+      height: 1px;
+      margin: 2rem auto 1.8rem;
+      background: linear-gradient(90deg, transparent, var(--line) 18%, var(--line) 82%, transparent);
+    }
+
+    .tagline {
+      max-width: 620px;
+      margin: 0;
+      color: #a97576;
+      font-size: clamp(1.35rem, 3.5vw, 2.35rem);
+      font-style: italic;
+      line-height: 1.42;
+    }
+
+    .signature {
+      margin: 2.7rem 0 0;
+      color: var(--sage-dark);
+      font: 600 .68rem/1.5 Arial, sans-serif;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+    }
+
+    footer {
+      padding: 0 1rem 2rem;
+      color: #a4938a;
+      font: .65rem Arial, sans-serif;
+      letter-spacing: .2em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        padding: 1rem .65rem 0;
+        min-height: auto;
+      }
+
+      .paper {
+        min-height: min(760px, calc(100svh - 2rem));
+        padding: 5.5rem 1.1rem 4rem;
+      }
+
+      .floral.top-left {
+        width: 235px;
+        top: -5px;
+        left: -48px;
+      }
+
+      .floral.bottom-right {
+        width: 245px;
+        right: -55px;
+        bottom: -8px;
+      }
+
+      .floral.top-right,
+      .floral.bottom-left {
+        display: none;
+      }
+
+      .eyebrow {
+        font-size: .58rem;
+        letter-spacing: .18em;
+      }
+
+      .title-rule {
+        margin: 1.5rem auto 1.35rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Reusable botanical illustration -->
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="botanical-spray" viewBox="0 0 420 330">
+      <g fill="none" stroke="#788b69" stroke-width="2.2"
+         stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 300 C105 235 160 160 250 30"/>
+
+        <path d="M80 248 C45 205 28 177 22 143 C65 151 91 182 80 248Z"
+              fill="#91a17e" fill-opacity=".82"/>
+
+        <path d="M119 211 C111 164 119 129 146 96 C166 140 158 180 119 211Z"
+              fill="#a3b18f" fill-opacity=".82"/>
+
+        <path d="M158 158 C147 115 157 77 187 48 C205 93 193 132 158 158Z"
+              fill="#91a17e" fill-opacity=".82"/>
+
+        <path d="M83 249 C118 244 147 252 168 278 C130 293 101 279 83 249Z"
+              fill="#a3b18f" fill-opacity=".82"/>
+
+        <path d="M143 177 C178 169 209 179 227 205 C188 219 159 207 143 177Z"
+              fill="#91a17e" fill-opacity=".82"/>
+
+        <path d="M191 108 C226 101 256 111 274 137 C236 151 207 138 191 108Z"
+              fill="#a3b18f" fill-opacity=".82"/>
+
+        <path d="M225 67 C211 39 215 18 236 3 C255 31 250 52 225 67Z"
+              fill="#91a17e" fill-opacity=".78"/>
+
+        <path d="M250 30 C283 25 307 36 319 59 C286 69 263 55 250 30Z"
+              fill="#a3b18f" fill-opacity=".78"/>
+      </g>
+
+      <g fill="#e2b0ae" fill-opacity=".82"
+         stroke="#c98f91" stroke-width="1.4">
+
+        <circle cx="265" cy="24" r="9"/>
+        <circle cx="291" cy="43" r="7"/>
+        <circle cx="317" cy="61" r="8"/>
+        <circle cx="339" cy="83" r="6"/>
+
+        <path d="M20 142 C-1 120 8 97 28 98 C31 74 60 74 64 98 C88 96 94 123 74 141 C55 160 39 160 20 142Z"/>
+
+        <path d="M20 142 C40 126 53 113 64 98"
+              fill="none" stroke="#c98f91"/>
+
+        <path d="M146 96 C126 76 137 54 157 58 C164 35 190 42 190 63 C213 65 213 90 194 104 C176 119 160 114 146 96Z"/>
+
+        <path d="M146 96 C164 82 177 70 190 63"
+              fill="none" stroke="#c98f91"/>
+      </g>
+
+      <g fill="#efc4bd" stroke="#c98f91" stroke-width="1.2">
+        <circle cx="31" cy="116" r="8"/>
+        <circle cx="49" cy="104" r="8"/>
+        <circle cx="64" cy="124" r="9"/>
+        <circle cx="158" cy="78" r="8"/>
+        <circle cx="178" cy="66" r="8"/>
+        <circle cx="190" cy="87" r="8"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <main>
+    <section class="page" aria-labelledby="welcome-title">
+      <div class="paper">
+
+        <svg class="floral top-left" viewBox="0 0 420 330" aria-hidden="true">
+          <use href="#botanical-spray"/>
+        </svg>
+
+        <svg class="floral bottom-right" viewBox="0 0 420 330" aria-hidden="true">
+          <use href="#botanical-spray"/>
+        </svg>
+
+        <svg class="floral top-right" viewBox="0 0 420 330" aria-hidden="true">
+          <use href="#botanical-spray"/>
+        </svg>
+
+        <svg class="floral bottom-left" viewBox="0 0 420 330" aria-hidden="true">
+          <use href="#botanical-spray"/>
+        </svg>
+
+        <p class="eyebrow">A little corner of the internet</p>
+
+        <div class="ornament" aria-hidden="true">
+          <svg viewBox="0 0 60 32">
+            <path d="M4 27 C22 26 33 15 55 4 M22 22 C13 13 12 8 13 3 C23 7 27 13 22 22 M34 15 C34 7 39 3 45 1 C47 9 43 14 34 15"
+                  fill="none" stroke="currentColor"
+                  stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <h1 id="welcome-title">The Montanios</h1>
+
+        <div class="title-rule" aria-hidden="true"></div>
+
+        <p class="tagline">
+          A place for memories,<br>
+          moments &amp; everything in between.
+        </p>
+
+        <p class="signature">The Montanios</p>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>Made with love · The Montanios</footer>
+</body>
+</html>
