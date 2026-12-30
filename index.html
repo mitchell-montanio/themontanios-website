@@ -5,391 +5,90 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8efeb">
   <meta name="description" content="Madison and Mitchell Montanio. Married in 2025, celebrating with family and friends in 2027.">
-  <title>Madison & Mitchell | The Montanios</title>
-
-
+  <title>Madison &amp; Mitchell | The Montanios</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --blush: #dfafb2;
-      --blush-deep: #9b6d70;
-      --rose: #c98f91;
-      --sage: #899879;
-      --sage-dark: #647557;
-      --ivory: #f3f4eb;
-      --paper: #faf9f1;
-      --ink: #755653;
-      --muted: #93817a;
-      --line: rgba(125, 133, 105, .55);
-
-      /*
-        OPTIONAL COUPLE PHOTO
-
-        To add a background photograph, replace 'none' with:
-
-        url("/images/madison-and-mitchell.jpg")
-
-        Place the image in your website's /images folder.
-      */
-      --couple-photo: none;
+      --blush:#dfafb2; --rose:#a9696f; --sage:#788b69; --sage-dark:#55684a; --paper:#faf9f1;
+      /* Couple photo: replace none with url("/images/madison-and-mitchell.jpg") */
+      --couple-photo:none;
     }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
+    * { box-sizing:border-box; }
     body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--ink);
+      margin:0; min-height:100svh; display:grid; place-items:center; padding:2rem 1.25rem;
+      color:var(--sage-dark); text-align:center;
+      font-family:"Cormorant Garamond",Palatino,Georgia,serif;
       background:
-        radial-gradient(ellipse at 12% 15%, rgba(223,175,178,.38), transparent 34rem),
-        radial-gradient(ellipse at 88% 86%, rgba(137,152,121,.32), transparent 34rem),
-        linear-gradient(135deg, #f1f2e8, #fbf4ef 55%, #edf0e5);
-      font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+        radial-gradient(ellipse at 10% 10%,rgba(223,175,178,.5),transparent 36rem),
+        radial-gradient(ellipse at 90% 90%,rgba(137,152,121,.4),transparent 36rem),
+        #f5f3ea;
     }
-
-    .page {
-      position: relative;
-      isolation: isolate;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100svh;
-      overflow: hidden;
-      padding: clamp(3rem, 8vw, 6.5rem) 1.25rem 3rem;
+    main {
+      position:relative; width:min(100%,820px); min-height:min(720px,calc(100svh - 4rem));
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      padding:6rem 1.25rem;
+      background:linear-gradient(rgba(250,249,241,.82),rgba(250,249,241,.88)),var(--couple-photo) center/cover,var(--paper);
+      border:1px solid rgba(120,139,105,.45);
+      /* arched top, like a ceremony arch */
+      border-radius:min(410px,46vw) min(410px,46vw) 8px 8px;
+      box-shadow:0 24px 70px rgba(91,111,78,.14);
     }
-
-    .paper {
-      position: relative;
-      width: min(100%, 900px);
-      min-height: min(790px, calc(100svh - 3rem));
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: clamp(4.5rem, 10vw, 7rem) clamp(1.25rem, 7vw, 5rem);
-
-      /* Optional photo with a soft ivory overlay */
-      background-image:
-        linear-gradient(
-          rgba(250, 249, 241, .84),
-          rgba(250, 249, 241, .88)
-        ),
-        var(--couple-photo);
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-
-      border: 1px solid rgba(120, 139, 104, .48);
-      box-shadow: 0 18px 65px rgba(91, 111, 78, .10);
+    main::before {
+      content:""; position:absolute; inset:12px; border:1px solid rgba(201,143,145,.5);
+      border-radius:inherit; pointer-events:none;
     }
-
-    .paper::before,
-    .paper::after {
-      content: "";
-      position: absolute;
-      inset: 12px;
-      border: 1px solid rgba(120, 139, 104, .34);
-      pointer-events: none;
-    }
-
-    .paper::after {
-      inset: 17px;
-      border-color: rgba(201, 143, 145, .34);
-    }
-
-    .floral {
-      position: absolute;
-      z-index: -1;
-      width: clamp(190px, 34vw, 390px);
-      opacity: 1;
-      pointer-events: none;
-    }
-
-    .floral.top-left {
-      top: -8px;
-      left: -18px;
-    }
-
-    .floral.bottom-right {
-      right: -20px;
-      bottom: -18px;
-      transform: rotate(180deg);
-    }
-
-    .floral.top-right {
-      width: clamp(100px, 18vw, 190px);
-      right: 4%;
-      top: 13%;
-      opacity: .5;
-      transform: rotate(28deg);
-    }
-
-    .floral.bottom-left {
-      width: clamp(100px, 18vw, 190px);
-      left: 3%;
-      bottom: 12%;
-      opacity: .48;
-      transform: rotate(205deg);
-    }
-
-    .eyebrow {
-      margin: 0 0 1.5rem;
-      color: var(--sage-dark);
-      font: 600 .7rem/1.4 Arial, sans-serif;
-      letter-spacing: .28em;
-      text-transform: uppercase;
-    }
-
-    .ornament {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
-      width: min(100%, 430px);
-      margin: 0 auto 1.5rem;
-      color: var(--sage);
-    }
-
-    .ornament::before,
-    .ornament::after {
-      content: "";
-      height: 1px;
-      flex: 1;
-      background: var(--line);
-    }
-
-    .ornament svg {
-      width: 43px;
-      height: 28px;
-      flex: 0 0 auto;
-    }
-
-    h1 {
-      margin: 0;
-      color: var(--sage-dark);
-      font-size: clamp(3rem, 7vw, 5.2rem);
-      font-weight: 400;
-      letter-spacing: -.025em;
-      line-height: 1.15;
-    }
-
-    .title-rule {
-      width: min(76%, 560px);
-      height: 1px;
-      margin: 2rem auto 1.6rem;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        var(--line) 18%,
-        var(--line) 82%,
-        transparent
-      );
-    }
-
-    .tagline {
-      max-width: 620px;
-      margin: 0;
-      color: var(--blush-deep);
-      font-size: clamp(1.4rem, 3.5vw, 2.2rem);
-      font-style: italic;
-      line-height: 1.4;
-    }
-
-    .subtitle {
-      max-width: 480px;
-      margin: 1rem 0 0;
-      color: var(--muted);
-      font-size: clamp(.95rem, 2vw, 1.1rem);
-      line-height: 1.7;
-    }
-
-    .signature {
-      margin: 2.5rem 0 0;
-      color: var(--sage-dark);
-      font: 600 .68rem/1.5 Arial, sans-serif;
-      letter-spacing: .34em;
-      text-transform: uppercase;
-    }
-
-    footer {
-      padding: 0 1rem 2rem;
-      color: #a4938a;
-      font: .65rem Arial, sans-serif;
-      letter-spacing: .2em;
-      text-align: center;
-      text-transform: uppercase;
-    }
-
-    @media (max-width: 600px) {
-      .page {
-        padding: 1rem .65rem 0;
-        min-height: auto;
-      }
-
-      .paper {
-        min-height: min(760px, calc(100svh - 2rem));
-        padding: 5.5rem 1.1rem 4rem;
-      }
-
-      .floral.top-left {
-        width: 235px;
-        top: -5px;
-        left: -48px;
-      }
-
-      .floral.bottom-right {
-        width: 245px;
-        right: -55px;
-        bottom: -8px;
-      }
-
-      .floral.top-right,
-      .floral.bottom-left {
-        display: none;
-      }
-
-      .eyebrow {
-        font-size: .58rem;
-        letter-spacing: .18em;
-      }
-
-      h1 {
-        font-size: clamp(2.8rem, 11vw, 4rem);
-      }
-
-      .title-rule {
-        margin: 1.5rem auto 1.35rem;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-
-      *, *::before, *::after {
-        transition-duration: .01ms !important;
-      }
-    }
+    h1 { margin:0; font-weight:500; font-size:clamp(3.6rem,13vw,7rem); line-height:.95; }
+    h1 span { display:block; }
+    h1 .amp { color:var(--rose); font-style:italic; font-size:.6em; line-height:1.3; }
+    .rule { width:min(60%,300px); height:1px; margin:2rem 0 1.5rem; background:linear-gradient(90deg,transparent,var(--sage),transparent); }
+    p { margin:0; max-width:26rem; font-size:clamp(1.35rem,4.5vw,1.8rem); font-style:italic; line-height:1.45; color:var(--rose); }
+    .corner { position:absolute; width:clamp(120px,32%,260px); pointer-events:none; }
+    .bl { left:-14px; bottom:-14px; transform:scaleY(-1); }
+    .br { right:-14px; bottom:-14px; transform:scale(-1); }
+    .stem { fill:none; stroke:var(--sage); stroke-width:3; stroke-linecap:round; stroke-dasharray:1; animation:draw 2.2s ease-out both; }
+    .bloom { animation:bloom 1s 1.4s ease-out both; }
+    @keyframes draw { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+    @keyframes bloom { from { opacity:0; } to { opacity:1; } }
+    footer { margin-top:2rem; font-size:1.1rem; font-style:italic; }
+    @media (prefers-reduced-motion:reduce) { .stem,.bloom { animation:none; } }
   </style>
     <link rel="icon" href="/images/favicon.ico" sizes="48x48">
     <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 </head>
-
 <body>
+  <main aria-labelledby="title">
+    <svg class="corner bl" viewBox="0 0 280 280" aria-hidden="true"><use href="#vine"/></svg>
+    <svg class="corner br" viewBox="0 0 280 280" aria-hidden="true"><use href="#vine"/></svg>
 
-  <!-- Reusable botanical illustration -->
-  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
-    <symbol id="botanical-spray" viewBox="0 0 420 330">
-      <g fill="none" stroke="#788b69" stroke-width="2.2"
-         stroke-linecap="round" stroke-linejoin="round">
+    <h1 id="title"><span>Madison</span> <span class="amp">&amp;</span> <span>Mitchell</span></h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p>Married in 2025.<br>Celebrating with family and friends in 2027.</p>
+  </main>
+  <footer>Made with love by the Montanios</footer>
 
-        <path d="M16 300 C105 235 160 160 250 30"/>
-
-        <path d="M80 248 C45 205 28 177 22 143 C65 151 91 182 80 248Z"
-              fill="#91a17e" fill-opacity=".82"/>
-
-        <path d="M119 211 C111 164 119 129 146 96 C166 140 158 180 119 211Z"
-              fill="#a3b18f" fill-opacity=".82"/>
-
-        <path d="M158 158 C147 115 157 77 187 48 C205 93 193 132 158 158Z"
-              fill="#91a17e" fill-opacity=".82"/>
-
-        <path d="M83 249 C118 244 147 252 168 278 C130 293 101 279 83 249Z"
-              fill="#a3b18f" fill-opacity=".82"/>
-
-        <path d="M143 177 C178 169 209 179 227 205 C188 219 159 207 143 177Z"
-              fill="#91a17e" fill-opacity=".82"/>
-
-        <path d="M191 108 C226 101 256 111 274 137 C236 151 207 138 191 108Z"
-              fill="#a3b18f" fill-opacity=".82"/>
-
-        <path d="M225 67 C211 39 215 18 236 3 C255 31 250 52 225 67Z"
-              fill="#91a17e" fill-opacity=".78"/>
-
-        <path d="M250 30 C283 25 307 36 319 59 C286 69 263 55 250 30Z"
-              fill="#a3b18f" fill-opacity=".78"/>
-      </g>
-
-      <g fill="#e2b0ae" fill-opacity=".82"
-         stroke="#c98f91" stroke-width="1.4">
-
-        <circle cx="265" cy="24" r="9"/>
-        <circle cx="291" cy="43" r="7"/>
-        <circle cx="317" cy="61" r="8"/>
-        <circle cx="339" cy="83" r="6"/>
-
-        <path d="M20 142 C-1 120 8 97 28 98 C31 74 60 74 64 98 C88 96 94 123 74 141 C55 160 39 160 20 142Z"/>
-
-        <path d="M20 142 C40 126 53 113 64 98"
-              fill="none" stroke="#c98f91"/>
-
-        <path d="M146 96 C126 76 137 54 157 58 C164 35 190 42 190 63 C213 65 213 90 194 104 C176 119 160 114 146 96Z"/>
-
-        <path d="M146 96 C164 82 177 70 190 63"
-              fill="none" stroke="#c98f91"/>
-      </g>
-
-      <g fill="#efc4bd" stroke="#c98f91" stroke-width="1.2">
-        <circle cx="31" cy="116" r="8"/>
-        <circle cx="49" cy="104" r="8"/>
-        <circle cx="64" cy="124" r="9"/>
-        <circle cx="158" cy="78" r="8"/>
-        <circle cx="178" cy="66" r="8"/>
-        <circle cx="190" cy="87" r="8"/>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="vine" viewBox="0 0 280 280">
+      <path class="stem" pathLength="1" d="M26 265 C18 160 40 70 120 38 C170 18 225 22 265 34"/>
+      <path class="stem" pathLength="1" d="M42 140 C30 110 36 80 62 58 M105 45 C118 20 145 8 175 12 M30 205 C50 190 70 190 88 200"/>
+      <g class="bloom">
+        <g fill="#91a17e">
+          <path d="M42 140C8 126 2 98 10 78C40 88 54 112 42 140Z"/>
+          <path d="M120 38C98 16 104-2 122-8C142 10 140 26 120 38Z"/>
+          <path d="M175 24C195 42 222 44 240 28C218 8 192 8 175 24Z"/>
+          <path d="M28 200C52 172 78 176 94 196C70 214 44 216 28 200Z"/>
+          <path d="M26 240C4 220 2 196 12 180C34 196 38 218 26 240Z"/>
+        </g>
+        <g transform="translate(62 58)">
+          <path fill="#e2b0ae" d="M0-30C14-44 29-32 22-15C41-17 45 4 28 11C39 28 20 42 6 27C-8 45-28 31-20 13C-41 5-34-18-13-16C-18-34-8-40 0-30Z"/>
+          <circle r="9" fill="#f6dccb"/>
+        </g>
+        <g fill="#e2b0ae">
+          <circle cx="152" cy="26" r="8"/><circle cx="170" cy="40" r="5"/>
+          <circle cx="44" cy="168" r="7"/><circle cx="265" cy="34" r="6"/>
+        </g>
       </g>
     </symbol>
   </svg>
-
-  <main>
-    <section class="page" aria-labelledby="welcome-title">
-
-      <div class="paper">
-
-        <svg class="floral top-left" viewBox="0 0 420 330" aria-hidden="true">
-          <use href="#botanical-spray"/>
-        </svg>
-
-        <svg class="floral bottom-right" viewBox="0 0 420 330" aria-hidden="true">
-          <use href="#botanical-spray"/>
-        </svg>
-
-        <svg class="floral top-right" viewBox="0 0 420 330" aria-hidden="true">
-          <use href="#botanical-spray"/>
-        </svg>
-
-        <svg class="floral bottom-left" viewBox="0 0 420 330" aria-hidden="true">
-          <use href="#botanical-spray"/>
-        </svg>
-
-        <p class="eyebrow">The Montanios</p>
-
-        <div class="ornament" aria-hidden="true">
-          <svg viewBox="0 0 60 32">
-            <path d="M4 27 C22 26 33 15 55 4 M22 22 C13 13 12 8 13 3 C23 7 27 13 22 22 M34 15 C34 7 39 3 45 1 C47 9 43 14 34 15"
-                  fill="none" stroke="currentColor"
-                  stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </div>
-
-        <h1 id="welcome-title">
-          Madison <span>&amp;</span> Mitchell
-        </h1>
-
-        <div class="title-rule" aria-hidden="true"></div>
-
-        <p class="tagline">
-          Married in 2025.<br>
-          Celebration coming soon!
-        </p>
-
-      </div>
-    </section>
-  </main>
-
-  <footer>Made with love · The Montanios</footer>
-
 </body>
 </html>
