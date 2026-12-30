@@ -8,87 +8,111 @@
   <title>Madison &amp; Mitchell | The Montanios</title>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --blush:#dfafb2; --rose:#a9696f; --sage:#788b69; --sage-dark:#55684a; --paper:#faf9f1;
-      /* Couple photo: replace none with url("/images/madison-and-mitchell.jpg") */
-      --couple-photo:none;
-    }
-    * { box-sizing:border-box; }
+    /* Couple photo: replace none with url("/images/madison-and-mitchell.jpg") */
+    :root { --couple-photo:none; }
     body {
-      margin:0; min-height:100svh; display:grid; place-items:center; padding:2rem 1.25rem;
-      color:var(--sage-dark); text-align:center;
+      margin:0; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      padding:1.5rem .5rem; box-sizing:border-box; color:#55684a; text-align:center;
       font-family:"Cormorant Garamond",Palatino,Georgia,serif;
-      background:
-        radial-gradient(ellipse at 10% 10%,rgba(223,175,178,.5),transparent 36rem),
-        radial-gradient(ellipse at 90% 90%,rgba(137,152,121,.4),transparent 36rem),
-        #f5f3ea;
+      background:radial-gradient(ellipse at 10% 10%,rgba(223,175,178,.5),transparent 36rem),
+        radial-gradient(ellipse at 90% 90%,rgba(137,152,121,.4),transparent 36rem),#f5f3ea;
     }
-    main {
-      position:relative; width:min(100%,820px); min-height:min(720px,calc(100svh - 4rem));
-      display:flex; flex-direction:column; align-items:center; justify-content:center;
-      padding:6rem 1.25rem;
-      background:linear-gradient(rgba(250,249,241,.82),rgba(250,249,241,.88)),var(--couple-photo) center/cover,var(--paper);
-      border:1px solid rgba(120,139,105,.45);
-      /* arched top, like a ceremony arch */
-      border-radius:min(410px,46vw) min(410px,46vw) 8px 8px;
-      box-shadow:0 24px 70px rgba(91,111,78,.14);
-    }
-    main::before {
-      content:""; position:absolute; inset:12px; border:1px solid rgba(201,143,145,.5);
-      border-radius:inherit; pointer-events:none;
-    }
-    h1 { margin:0; font-weight:500; font-size:clamp(3.6rem,13vw,7rem); line-height:.95; }
+    /* width also respects screen height so the whole arch stays in view */
+    main { position:relative; width:min(100%,620px,calc((100svh - 6rem) * .7)); min-width:min(100%,340px); aspect-ratio:600/840; container-type:inline-size; }
+    svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+    .words { position:absolute; left:21%; right:21%; top:29%; }
+    .words::before { content:""; position:absolute; inset:0 0 -8%; z-index:-1; background:var(--couple-photo) center/cover; opacity:.18; border-radius:50% 50% 0 0/30% 30% 0 0; }
+    h1 { margin:0; font-weight:500; font-size:13cqw; line-height:.9; }
     h1 span { display:block; }
-    h1 .amp { color:var(--rose); font-style:italic; font-size:.6em; line-height:1.3; }
-    .rule { width:min(60%,300px); height:1px; margin:2rem 0 1.5rem; background:linear-gradient(90deg,transparent,var(--sage),transparent); }
-    p { margin:0; max-width:26rem; font-size:clamp(1.35rem,4.5vw,1.8rem); font-style:italic; line-height:1.45; color:var(--rose); }
-    .corner { position:absolute; width:clamp(120px,32%,260px); pointer-events:none; }
-    .bl { left:-14px; bottom:-14px; transform:scaleY(-1); }
-    .br { right:-14px; bottom:-14px; transform:scale(-1); }
-    .stem { fill:none; stroke:var(--sage); stroke-width:3; stroke-linecap:round; stroke-dasharray:1; animation:draw 2.2s ease-out both; }
-    .bloom { animation:bloom 1s 1.4s ease-out both; }
-    @keyframes draw { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
-    @keyframes bloom { from { opacity:0; } to { opacity:1; } }
-    footer { margin-top:2rem; font-size:1.1rem; font-style:italic; }
-    @media (prefers-reduced-motion:reduce) { .stem,.bloom { animation:none; } }
+    h1 .amp { color:#a9696f; font-style:italic; font-size:.6em; line-height:1.35; }
+    p { margin:6cqw 0 0; font-size:max(15px,4.6cqw); font-style:italic; line-height:1.4; color:#a9696f; }
+    footer { margin-top:1rem; font-size:1.05rem; font-style:italic; }
+    .hang { animation:drop 2s ease-out both; }
+    @keyframes drop { from { opacity:0; transform:translateY(-24px); } }
+    @media (prefers-reduced-motion:reduce) { .hang { animation:none; } }
   </style>
     <link rel="icon" href="/images/favicon.ico" sizes="48x48">
     <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 </head>
 <body>
-  <main aria-labelledby="title">
-    <svg class="corner bl" viewBox="0 0 280 280" aria-hidden="true"><use href="#vine"/></svg>
-    <svg class="corner br" viewBox="0 0 280 280" aria-hidden="true"><use href="#vine"/></svg>
-
-    <h1 id="title"><span>Madison</span> <span class="amp">&amp;</span> <span>Mitchell</span></h1>
-    <div class="rule" aria-hidden="true"></div>
-    <p>Married in 2025.<br>Celebrating with family and friends in 2027.</p>
+  <main>
+    <svg id="arch" viewBox="0 0 600 840" aria-hidden="true"></svg>
+    <div class="words">
+      <h1><span>Madison</span> <span class="amp">&amp;</span> <span>Mitchell</span></h1>
+      <p>Married in 2025.<br>Celebrating with family and friends in 2027.</p>
+    </div>
   </main>
   <footer>Made with love by the Montanios</footer>
 
-  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
-    <symbol id="vine" viewBox="0 0 280 280">
-      <path class="stem" pathLength="1" d="M26 265 C18 160 40 70 120 38 C170 18 225 22 265 34"/>
-      <path class="stem" pathLength="1" d="M42 140 C30 110 36 80 62 58 M105 45 C118 20 145 8 175 12 M30 205 C50 190 70 190 88 200"/>
-      <g class="bloom">
-        <g fill="#91a17e">
-          <path d="M42 140C8 126 2 98 10 78C40 88 54 112 42 140Z"/>
-          <path d="M120 38C98 16 104-2 122-8C142 10 140 26 120 38Z"/>
-          <path d="M175 24C195 42 222 44 240 28C218 8 192 8 175 24Z"/>
-          <path d="M28 200C52 172 78 176 94 196C70 214 44 216 28 200Z"/>
-          <path d="M26 240C4 220 2 196 12 180C34 196 38 218 26 240Z"/>
-        </g>
-        <g transform="translate(62 58)">
-          <path fill="#e2b0ae" d="M0-30C14-44 29-32 22-15C41-17 45 4 28 11C39 28 20 42 6 27C-8 45-28 31-20 13C-41 5-34-18-13-16C-18-34-8-40 0-30Z"/>
-          <circle r="9" fill="#f6dccb"/>
-        </g>
-        <g fill="#e2b0ae">
-          <circle cx="152" cy="26" r="8"/><circle cx="170" cy="40" r="5"/>
-          <circle cx="44" cy="168" r="7"/><circle cx="265" cy="34" r="6"/>
-        </g>
-      </g>
-    </symbol>
-  </svg>
+  <script>
+    const g = (x, y, s, r, body) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${body}</g>`;
+    const leaf = (x, y, r, s = 1, c = "#8c9d79") => g(x, y, s, r, `<path d="M0 0C8-13 22-13 30 0C22 13 8 13 0 0Z" fill="${c}"/><path d="M2 0H24" stroke="#6d805f" fill="none"/>`);
+    const rose = (x, y, s, c = "#d99a9e") => g(x, y, s, x % 60,
+      `<circle r="22" fill="${c}"/><g fill="none" stroke="#a9696f" stroke-width="1.6" stroke-linecap="round">
+       <path d="M-17 4C-15 20 12 22 18 3M16-10C6-23-14-19-16-5M-10 8C-2 16 12 10 11-1M8-9C-1-15-11-8-8 1M-3 1C-2-5 7-4 4 2"/></g>`);
+    const lily = (x, y, s, r) => g(x, y, s, r,
+      [0,60,120,180,240,300].map(a => `<path transform="rotate(${a})" d="M0 0C-13-12-10-27 0-38C10-27 13-12 0 0Z" fill="#fffaf2" stroke="#c9a9a2"/><path transform="rotate(${a})" d="M0-5V-24" stroke="#e3b8b8"/>`).join("")
+      + [-40,0,40].map(a => `<path transform="rotate(${a})" d="M0 0V-17" stroke="#899879" stroke-width="1.5"/><circle transform="rotate(${a})" cy="-18" r="2.6" fill="#c98a4b"/>`).join(""));
+    const stem = (d, w = 3) => `<path d="${d}" fill="none" stroke="#6f8261" stroke-width="${w}" stroke-linecap="round"/>`;
+
+    const ring = (n, f) => Array.from({length:n}, (_, i) => f(i * 360 / n, i)).join("");
+    const petal = (a, len, w, fill, edge) => `<path transform="rotate(${a})" d="M0 0C${-w} ${-len*.4} ${-w} ${-len} 0 ${-len}C${w} ${-len} ${w} ${-len*.4} 0 0Z" fill="${fill}" stroke="${edge}" stroke-width=".8"/>`;
+    // chrysanthemum: layers of many narrow petals
+    const mum = (x, y, s, c = "#f0c9a8") => g(x, y, s, x % 50,
+      [[30,7,18,c],[23,6,14,"#f6dcc4"],[16,5,11,c],[9,4,8,"#f9e8d6"]].map(([len,w,n,f], k) => ring(n, a => petal(a + k * 11, len, w, f, "#c99672"))).join(""));
+    const peony = (x, y, s) => g(x, y, s, y % 70,
+      [[34,22,7,"#f3d3d5"],[25,18,6,"#ecc0c5"],[17,13,5,"#f6dcdd"]].map(([len,w,n,f], k) => ring(n, a => petal(a + k * 25, len, w, f, "#c9949b"))).join("") + `<circle r="5" fill="#e4bd73"/>`);
+    const ranunculus = (x, y, s) => g(x, y, s, 0,
+      [19,15,11,7,3].map((r, i) => `<circle cx="${i%2}" cy="${-i*.6}" r="${r}" fill="${i%2 ? "#fbe9e2" : "#efb9a6"}" stroke="#c98a7a" stroke-width=".9"/>`).join(""));
+    // dragon's breath celosia: feathery crimson plume
+    const dragon = (x, y, s, r) => g(x, y, s, r, stem("M0 0Q4-35 0-70", 2) +
+      Array.from({length:22}, (_, i) => { const h = 10 + i * 3, side = i % 2 ? 1 : -1, w = 17 * (1 - i / 26);
+        return `<path d="M0 ${-h}q${side*w*.7} -2 ${side*w} -13q${-side*w*.2} 10 ${-side*w} 17Z" fill="${["#8f2f3f","#a8434c","#bd5a5a"][i%3]}"/>`; }).join(""));
+    const breath = (x, y, s, r) => g(x, y, s, r, Array.from({length:9}, (_, i) => {
+      const ex = (i - 4) * 9, ey = -28 - (i * 17) % 26;
+      return stem(`M0 0Q${ex*.3} ${ey*.6} ${ex} ${ey}`, .8) + `<circle cx="${ex}" cy="${ey}" r="3.4" fill="#fff" stroke="#cfc6b6"/>`; }).join(""));
+
+    // A point d units along one path: up the left pillar, over the arch, down the right
+    const UP = 490, ARC = Math.PI * 230, TOTAL = UP * 2 + ARC;
+    const at = (d, phase) => {
+      const off = 39 * Math.sin(d / 34 + phase);
+      if (d < UP) return [70 + off, 790 - d];
+      if (d > UP + ARC) return [530 - off, 300 + d - UP - ARC];
+      const t = Math.PI + (d - UP) / 230, r = 230 - off;
+      return [300 + r * Math.cos(t), 300 + r * Math.sin(t)];
+    };
+    let back = "", front = "";
+    for (const phase of [0, 2.1, 4.2])
+      for (let d = 0, i = 0; d < TOTAL; d += 6, i++) {
+        const [x, y] = at(d, phase), [nx, ny] = at(d + 6, phase);
+        const isFront = Math.cos((d + 3) / 34 + phase) > 0;
+        const dir = Math.atan2(ny - y, nx - x) * 180 / Math.PI;
+        let piece = stem(`M${x} ${y}L${nx} ${ny}`, isFront ? 3 : 2);
+        if (i % 3 === 0) piece += leaf(x, y, dir + (i % 2 ? 55 : -55), isFront ? .8 : .65, isFront ? "#8c9d79" : "#aab597");
+        if (isFront && i % 17 === 5) piece += `<circle cx="${x}" cy="${y}" r="4" fill="#f6dcdd" stroke="#c9949b"/>`;
+        if (isFront) front += piece; else back += piece;
+      }
+
+    const pillar = x => `<rect x="${x}" y="300" width="60" height="490" fill="url(#stone)"/>`
+      + [14, 30, 46].map(d => `<path d="M${x + d} 312V778" stroke="#d8d0bf" stroke-width="2"/>`).join("")
+      + [[290, 16], [778, 16], [794, 16]].map(([y, h], i) => `<rect x="${x - (i == 2 ? 16 : 8)}" y="${y}" width="${i == 2 ? 92 : 76}" height="${h}" rx="3" fill="#ece6d8" stroke="#bdb39e"/>`).join("");
+    const band = `<path d="M40 292V300A260 260 0 0 1 560 300V292H500V300A200 200 0 0 0 100 300V292Z" fill="url(#stone)" stroke="#bdb39e" stroke-width="1.5"/>`;
+
+    // One bouquet, drawn for the left base and mirrored for the right
+    const foliage = [-105,-75,-45,-15,15,45,75,105,150,210].map((a, i) =>
+      leaf(75, 765, a - 90, 2.4 + (i % 3) * .4, i % 2 ? "#a9b594" : "#7f9170")).join("");
+    const bouquet = foliage
+      + dragon(35,730,1.3,-28) + dragon(78,705,1.4,-4) + dragon(125,745,1.1,32)
+      + breath(20,765,1.3,-55) + breath(105,715,1.2,18) + breath(150,790,1.1,60)
+      + lily(48,718,1.1,-20) + peony(92,748,1.25) + mum(38,768,1.15) + rose(132,775,1.15)
+      + mum(118,722,.85,"#e8b7b9") + ranunculus(66,798,1.2) + rose(12,806,.95,"#e8bcbc")
+      + peony(115,810,.95) + lily(165,812,.85,35) + ranunculus(148,734,.8) + mum(30,825,.8) + rose(78,826,.8);
+
+    arch.innerHTML = `<defs><linearGradient id="stone"><stop stop-color="#e4ddcc"/><stop offset=".4" stop-color="#fbf8ee"/><stop offset="1" stop-color="#d9d1bd"/></linearGradient></defs>
+      <ellipse cx="300" cy="826" rx="300" ry="14" fill="#899879" opacity=".25"/>
+      ${back}${pillar(40)}${pillar(500)}${band}${front}
+      <g class="hang">${bouquet}</g><g class="hang"><g transform="translate(600 0) scale(-1 1)">${bouquet}</g></g>`;
+  </script>
 </body>
 </html>
