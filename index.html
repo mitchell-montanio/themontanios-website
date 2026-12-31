@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8efeb">
+  <meta name="theme-color" content="#f2e3e1">
   <meta name="description" content="Madison and Mitchell Montanio. Married in 2025, celebrating with family and friends in 2027.">
   <title>Madison &amp; Mitchell | The Montanios</title>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
@@ -14,11 +14,14 @@
       margin:0; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center;
       padding:1.5rem .5rem; box-sizing:border-box; color:#55684a; text-align:center;
       font-family:"Cormorant Garamond",Palatino,Georgia,serif;
-      background:radial-gradient(ellipse at 10% 10%,rgba(223,175,178,.5),transparent 36rem),
-        radial-gradient(ellipse at 90% 90%,rgba(137,152,121,.4),transparent 36rem),#f5f3ea;
+      background:radial-gradient(ellipse at 0% 0%,rgba(223,175,178,.4),transparent 60%),
+        radial-gradient(ellipse at 100% 35%,rgba(223,175,178,.24),transparent 55%),
+        radial-gradient(ellipse at 100% 100%,rgba(137,152,121,.38),transparent 62%),
+        #f5eee9;
     }
     /* width also respects screen height so the whole arch stays in view */
-    main { position:relative; width:min(100%,620px,calc((100svh - 6rem) * .7)); min-width:min(100%,340px); aspect-ratio:600/840; container-type:inline-size; }
+    main { position:relative; width:min(86%,620px,calc((100svh - 6rem) * .7)); min-width:min(86%,340px); aspect-ratio:600/840; container-type:inline-size; }
+    main { isolation:isolate; margin:1.5rem 0; }
     svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
     .words { position:absolute; left:21%; right:21%; top:29%; }
     .words::before { content:""; position:absolute; inset:0 0 -8%; z-index:-1; background:var(--couple-photo) center/cover; opacity:.18; border-radius:50% 50% 0 0/30% 30% 0 0; }
@@ -59,8 +62,8 @@
     const ring = (n, f) => Array.from({length:n}, (_, i) => f(i * 360 / n, i)).join("");
     const petal = (a, len, w, fill, edge) => `<path transform="rotate(${a})" d="M0 0C${-w} ${-len*.4} ${-w} ${-len} 0 ${-len}C${w} ${-len} ${w} ${-len*.4} 0 0Z" fill="${fill}" stroke="${edge}" stroke-width=".8"/>`;
     // chrysanthemum: layers of many narrow petals
-    const mum = (x, y, s, c = "#f0c9a8") => g(x, y, s, x % 50,
-      [[30,7,18,c],[23,6,14,"#f6dcc4"],[16,5,11,c],[9,4,8,"#f9e8d6"]].map(([len,w,n,f], k) => ring(n, a => petal(a + k * 11, len, w, f, "#c99672"))).join(""));
+    const mum = (x, y, s, c = "#f0c9a8", c2 = "#f6dcc4", c3 = "#f9e8d6") => g(x, y, s, x % 50,
+      [[30,7,18,c],[23,6,14,c2],[16,5,11,c],[9,4,8,c3]].map(([len,w,n,f], k) => ring(n, a => petal(a + k * 11, len, w, f, "#c99672"))).join(""));
     const peony = (x, y, s) => g(x, y, s, y % 70,
       [[34,22,7,"#f3d3d5"],[25,18,6,"#ecc0c5"],[17,13,5,"#f6dcdd"]].map(([len,w,n,f], k) => ring(n, a => petal(a + k * 25, len, w, f, "#c9949b"))).join("") + `<circle r="5" fill="#e4bd73"/>`);
     const ranunculus = (x, y, s) => g(x, y, s, 0,
@@ -85,6 +88,7 @@
     let back = "", front = "";
     for (const phase of [0, 2.1, 4.2])
       for (let d = 0, i = 0; d < TOTAL; d += 6, i++) {
+        if (d > UP - 6 && d < UP + ARC) continue; // bare arch: vines stop at the pillar tops
         const [x, y] = at(d, phase), [nx, ny] = at(d + 6, phase);
         const isFront = Math.cos((d + 3) / 34 + phase) > 0;
         const dir = Math.atan2(ny - y, nx - x) * 180 / Math.PI;
@@ -109,10 +113,30 @@
       + mum(118,722,.85,"#e8b7b9") + ranunculus(66,798,1.2) + rose(12,806,.95,"#e8bcbc")
       + peony(115,810,.95) + lily(165,812,.85,35) + ranunculus(148,734,.8) + mum(30,825,.8) + rose(78,826,.8);
 
+    // Flowers packed along the top of the arch: greenery first, then small filler, then big heads
+    const spot = (deg, r) => [300 + r * Math.cos(deg * Math.PI / 180), 300 + r * Math.sin(deg * Math.PI / 180)];
+    let crown = "";
+    for (let a = 184; a <= 356; a += 8) crown += leaf(...spot(a, 232), a + (a % 16 ? 40 : 140), 1.4, a % 16 ? "#8c9d79" : "#a9b594");
+    for (let a = 190, i = 0; a <= 350; a += 16, i++)
+      crown += dragon(...spot(a, 240), .65, a + 90 + (i % 2 ? 35 : -35)) + breath(...spot(a + 8, 225), .8, a + 90);
+    const heads = [mum, rose, peony, ranunculus, lily];
+    for (let a = 182, i = 0; a <= 358; a += 8, i++) {
+      const [x, y] = spot(a, i % 2 ? 248 : 218);
+      crown += heads[i % 5](x, y, [.9, .95, .85, 1, .75][i % 5], heads[i % 5] === lily ? a : undefined);
+    }
+    [200, 232, 270, 308, 340].forEach((a, i) => crown += [rose, mum, peony, mum, rose][i](...spot(a, 232), i === 2 ? 1.3 : 1.05));
+
+    // Yellow gold accents: blooms, little sprigs of gold beads, and trim on the capitals
+    const gold = (x, y, s) => mum(x, y, s, "#e0ae3a", "#edc75c", "#f6dc8c");
+    const beads = (x, y) => [[0,0,7],[14,-10,5],[-12,-8,4],[6,-20,3]].map(([dx,dy,r]) => `<circle cx="${x+dx}" cy="${y+dy}" r="${r}" fill="#d9a834" stroke="#f6dc8c" stroke-width="1.5"/>`).join("");
+    crown += [215, 253, 289, 325].map(a => gold(...spot(a, 236), .75)).join("") + [196, 236, 304, 344].map(a => beads(...spot(a, 250))).join("");
+    const accents = gold(62,752,.85) + gold(128,802,.7) + beads(20,736) + beads(104,776) + beads(152,760);
+    const trim = [40, 500].map(x => `<path d="M${x-8} 306H${x+68}M${x-8} 778H${x+68}" stroke="#c99a2e" stroke-width="3"/>`).join("");
+
     arch.innerHTML = `<defs><linearGradient id="stone"><stop stop-color="#e4ddcc"/><stop offset=".4" stop-color="#fbf8ee"/><stop offset="1" stop-color="#d9d1bd"/></linearGradient></defs>
       <ellipse cx="300" cy="826" rx="300" ry="14" fill="#899879" opacity=".25"/>
-      ${back}${pillar(40)}${pillar(500)}${band}${front}
-      <g class="hang">${bouquet}</g><g class="hang"><g transform="translate(600 0) scale(-1 1)">${bouquet}</g></g>`;
+      ${back}${pillar(40)}${pillar(500)}${band}${trim}${front}<g class="hang">${crown}</g>
+      <g class="hang">${bouquet}${accents}</g><g class="hang"><g transform="translate(600 0) scale(-1 1)">${bouquet}${accents}</g></g>`;
   </script>
 </body>
 </html>
