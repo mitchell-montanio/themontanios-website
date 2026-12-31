@@ -46,7 +46,13 @@
       <p>Married in 2025.<br>Celebrating with family and friends in 2027.</p>
     </div>
   </main>
-  <footer>Made with love by the Montanios</footer>
+  <footer>Made with love by the Montanios<br>
+    <small>© 2026 Mitchell Montanio<span id="tinkered"></span></small></footer>
+  <script>
+    // date the page file was last published
+    const changed = new Date(document.lastModified);
+    tinkered.textContent = " · Last tinkered on " + changed.toLocaleDateString("en-US", { month:"long", day:"numeric", year:"numeric" });
+  </script>
 
   <script>
     const g = (x, y, s, r, body) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${body}</g>`;
