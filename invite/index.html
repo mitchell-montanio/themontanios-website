@@ -63,6 +63,8 @@ svg#lights{top:0}
 #show:focus-visible{outline:2px solid #ffe3a3;outline-offset:3px}
 #msg{display:block;font-size:1rem;line-height:1.1}
 #msg:empty{display:none}
+#code{font:500 1.15rem "Cormorant Garamond",Georgia,serif;width:9.5rem;text-align:center;border:0;border-radius:2rem;padding:.3rem .5rem;background:#fbf7ee;color:#46563e}
+#code[hidden]{display:none}
 </style>
     <link rel="icon" href="/images/favicon.ico" sizes="48x48">
     <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
@@ -80,7 +82,7 @@ svg#lights{top:0}
 <p><strong>Venue to be announced</strong>Address to follow</p>
 <p>Dress code and RSVP details coming soon</p>
 </section>
-<p class="ask"><button id="show" type="button">Show the details</button><span id="msg" role="status"></span></p>
+<form class="ask" id="ask"><input id="code" aria-label="Family passcode" placeholder="Family passcode" autocomplete="off" autocapitalize="none" hidden> <button id="show" type="submit">Show the details</button><span id="msg" role="status"></span></form>
 <p class="more"><a href="#stay">Where to stay</a></p>
 </div></div>
 <div class="page"><div class="card" id="stay">
@@ -98,15 +100,20 @@ svg#lights{top:0}
 
 <script>
 // Paste your Worker's address between the quotes
-const DETAILS_URL = "https://reception-invite.mamontanio.workers.dev/";
-const show = document.getElementById("show"), msg = document.getElementById("msg");
+const DETAILS_URL = "";
+const show = document.getElementById("show"), ask = document.getElementById("ask"), code = document.getElementById("code"), msg = document.getElementById("msg");
 const el = (tag, text) => { const e = document.createElement(tag); e.textContent = text || ""; return e; };
 const line = (title, text) => { const p = el("p"); p.append(el("strong", title), text || ""); return p; };
-show.addEventListener("click", async () => {
+ask.addEventListener("submit", async event => {
+  event.preventDefault();
   if (!DETAILS_URL) { msg.textContent = "The details aren’t connected yet."; return; }
   show.disabled = true; msg.textContent = "Getting the details…";
   try {
-    const res = await fetch(DETAILS_URL);
+    const res = await fetch(DETAILS_URL, { method: "POST", body: code.value });
+    if (res.status === 401) {
+      msg.textContent = code.value ? "That passcode didn’t match. Please try again." : "Enter the family passcode.";
+      code.hidden = false; show.disabled = false; code.focus(); return;
+    }
     if (!res.ok) throw new Error(res.status);
     const d = await res.json();
     document.getElementById("details").replaceChildren(
@@ -118,11 +125,14 @@ show.addEventListener("click", async () => {
       if (/^https:\/\//.test(x.link)) { const a = el("a", "Book a room"); a.href = x.link; p.append(el("br"), a); }
       return p;
     }));
-    show.remove(); msg.textContent = "";
+    ask.remove();
   } catch (e) {
     show.disabled = false; msg.textContent = "We couldn’t load the details. Please try again.";
   }
 });
+// A link ending in #code=yourpasscode fills it in automatically
+const linked = new URLSearchParams(location.hash.slice(1)).get("code");
+if (linked) { code.value = linked; ask.requestSubmit(); }
 </script>
 </body>
 </html>
