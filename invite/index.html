@@ -65,6 +65,9 @@ svg#lights{top:0}
 #msg:empty{display:none}
 #code{font:500 1.15rem "Cormorant Garamond",Georgia,serif;width:9.5rem;text-align:center;border:0;border-radius:2rem;padding:.3rem .5rem;background:#fbf7ee;color:#46563e}
 #code[hidden]{display:none}
+footer{padding:.5rem 1rem 2rem;font-style:italic;font-size:1.05rem}
+footer a{color:#55684a}
+@media print{footer{display:none}}
 </style>
     <link rel="icon" href="/images/favicon.ico" sizes="48x48">
     <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
@@ -94,19 +97,26 @@ svg#lights{top:0}
 <p><strong>Hotel two</strong>Distance and booking link coming soon</p>
 <p><strong>Hotel three</strong>Distance and booking link coming soon</p>
 </section>
-<p class="home"><a href="/">Back to our home page</a></p>
 </div></div>
 </main>
-
+<footer>
+<p><a href="/">Back to our home page</a></p>
+<p>Made with love by the Montanios<br><small>© 2026 Mitchell Montanio<span id="tinkered"></span></small></p>
+</footer>
 <script>
-// Paste your Worker's address between the quotes
-const DETAILS_URL = "https://reception-invite.mamontanio.workers.dev/";
+// date the page file was last published
+document.getElementById("tinkered").textContent = " · Last tinkered on " + new Date(document.lastModified).toLocaleDateString("en-US", { month:"long", day:"numeric", year:"numeric" });
+</script>
+
+
+<script src="/invite/config.js"></script>
+<script>
 const show = document.getElementById("show"), ask = document.getElementById("ask"), code = document.getElementById("code"), msg = document.getElementById("msg");
 const el = (tag, text) => { const e = document.createElement(tag); e.textContent = text || ""; return e; };
 const line = (title, text) => { const p = el("p"); p.append(el("strong", title), text || ""); return p; };
 ask.addEventListener("submit", async event => {
   event.preventDefault();
-  if (!DETAILS_URL) { msg.textContent = "The details aren’t connected yet."; return; }
+  if (typeof DETAILS_URL === "undefined" || !DETAILS_URL) { msg.textContent = "The details aren’t connected yet."; return; }
   show.disabled = true; msg.textContent = "Getting the details…";
   try {
     const res = await fetch(DETAILS_URL, { method: "POST", body: code.value });
