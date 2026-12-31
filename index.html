@@ -33,6 +33,9 @@
     .hang { animation:drop 2s ease-out both; }
     @keyframes drop { from { opacity:0; transform:translateY(-24px); } }
     @media (prefers-reduced-motion:reduce) { .hang { animation:none; } }
+    .grow { animation:appear .35s ease-out both; }
+    @keyframes appear { from { opacity:0; } }
+    @media (prefers-reduced-motion:reduce) { .grow, .hang { animation:none !important; } }
   </style>
     <link rel="icon" href="/images/favicon.ico" sizes="48x48">
     <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
@@ -101,6 +104,9 @@
         let piece = stem(`M${x} ${y}L${nx} ${ny}`, isFront ? 3 : 2);
         if (i % 3 === 0) piece += leaf(x, y, dir + (i % 2 ? 55 : -55), isFront ? .8 : .65, isFront ? "#8c9d79" : "#aab597");
         if (isFront && i % 17 === 5) piece += `<circle cx="${x}" cy="${y}" r="4" fill="#f6dcdd" stroke="#c9949b"/>`;
+        // reveal each piece in order of height, so both vines climb from the ground up
+        const height = d < UP ? d : TOTAL - d;
+        piece = `<g class="grow" style="animation-delay:${(height / UP * 2.4).toFixed(2)}s">${piece}</g>`;
         if (isFront) front += piece; else back += piece;
       }
 
@@ -141,7 +147,7 @@
 
     arch.innerHTML = `<defs><linearGradient id="stone"><stop stop-color="#e4ddcc"/><stop offset=".4" stop-color="#fbf8ee"/><stop offset="1" stop-color="#d9d1bd"/></linearGradient></defs>
       <ellipse cx="300" cy="826" rx="300" ry="14" fill="#899879" opacity=".25"/>
-      ${back}${pillar(40)}${pillar(500)}${band}${trim}${front}<g class="hang">${crown}</g>
+      ${back}${pillar(40)}${pillar(500)}${band}${trim}${front}<g class="hang" style="animation-delay:2.2s">${crown}</g>
       <g class="hang">${bouquet}${accents}</g><g class="hang"><g transform="translate(600 0) scale(-1 1)">${bouquet}${accents}</g></g>`;
   </script>
 </body>
