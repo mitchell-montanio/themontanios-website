@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6e6e6">
+<meta name="robots" content="noindex">
+<title>You’re invited | Madison &amp; Mitchell</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="icon" href="/images/favicon.ico" sizes="48x48">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<style>
+body{margin:0;color:#55684a;text-align:center;font:500 1.3rem/1.45 "Cormorant Garamond",Palatino,Georgia,serif;
+ background:radial-gradient(ellipse at 0 0,rgba(223,165,176,.34),transparent 60%),radial-gradient(ellipse at 100% 45%,rgba(230,175,187,.24),transparent 55%),radial-gradient(ellipse at 100% 100%,rgba(137,152,121,.25),transparent 55%),#f8ebea;min-height:100svh}
+main{max-width:34rem;margin:auto;padding:1rem 1.25rem 2.5rem}
+svg{display:block;width:100%;height:auto;overflow:hidden;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.intro{margin:-3.5rem 0 0;position:relative;font-style:italic;color:#8d5158}
+h1{font-weight:500;font-size:clamp(3rem,15vw,4.6rem);line-height:.95;margin:1rem 0}
+h1 span{display:block}
+h1 .amp{font-style:italic;font-size:.55em;line-height:1.4;color:#a9696f}
+.details{margin:2.5rem 0}
+.details p{margin:1.4rem 0}
+.details strong{display:block;font-size:1.65rem;font-weight:600}
+h2{font-weight:600;font-size:2rem;margin:3rem 0 .5rem}
+.stay p{margin:1.2rem 0}
+.stay strong{display:block;font-weight:600}
+a{color:#55684a}
+a:focus-visible{outline:2px solid #c99a2e;outline-offset:4px}
+.grow{animation:appear .35s ease-out both}.hang{animation:appear 1.5s ease-out both}
+@keyframes appear{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.grow,.hang{animation:none!important}}
+
+html{scroll-snap-type:y proximity}
+main{max-width:34rem;box-sizing:border-box;padding:0 .75rem}
+.page{min-height:100svh;box-sizing:border-box;padding:.75rem 0;display:flex;scroll-snap-align:start}
+.card{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;padding:1rem 1.25rem;border-radius:3px;
+ background:#fffcf6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .25 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ box-shadow:0 1px 1px rgba(90,60,50,.25),0 14px 30px -10px rgba(90,60,50,.35),inset 0 0 0 1px #fff}
+.card::before{content:"";position:absolute;inset:.6rem;border:3px double #c9a24e;pointer-events:none}
+svg#arch{width:min(100%,42svh);margin:0 auto}
+.intro{margin-top:-.4rem;font-size:clamp(1rem,2.4svh,1.3rem)}
+h1{font-size:clamp(2.2rem,min(13vw,7svh),4.4rem);margin:.3rem 0}
+.details{margin:0}
+.details p{margin:.4rem 0 0;line-height:1.25}
+.more{margin:.6rem 0 0}
+.details strong{font-size:clamp(1.3rem,3svh,1.65rem)}
+h2{margin-top:1.5rem}
+.stay p{margin:1rem 0}
+@media print{.page{min-height:100vh;break-after:page}.card{-webkit-print-color-adjust:exact;print-color-adjust:exact}.more,.home{display:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="page"><div class="card">
+<svg id="arch" viewBox="0 0 600 370" aria-hidden="true"></svg>
+<p class="intro">Together with our families,<br>we invite you to celebrate our marriage</p>
+<h1><span>Madison</span> <span class="amp">&amp;</span> <span>Mitchell</span></h1>
+<!-- Placeholders. Keep real private details out of this file; they will come from Cloudflare. -->
+<section class="details" id="details">
+<p><strong>A date in 2027</strong>Time to be announced</p>
+<p><strong>Venue to be announced</strong>Address to follow</p>
+<p>Dress code and RSVP details coming soon</p>
+</section>
+<p class="more"><a href="#stay">Where to stay</a></p>
+</div></div>
+<div class="page"><div class="card" id="stay">
+<!-- Where to stay: placeholders. Real hotels will come from Cloudflare. -->
+<section class="stay">
+<h2>Where to stay</h2>
+<p>We’re still choosing a few hotels near the venue.</p>
+<p><strong>Hotel one</strong>Distance and booking link coming soon</p>
+<p><strong>Hotel two</strong>Distance and booking link coming soon</p>
+<p><strong>Hotel three</strong>Distance and booking link coming soon</p>
+</section>
+<p class="home"><a href="/">Back to our home page</a></p>
+</div></div>
+</main>
+<script>
+const g=(x,y,s,r,b)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${b}</g>`;
+const leaf=(x,y,r,s=1,c="#8c9d79")=>g(x,y,s,r,`<path d="M0 0C8-13 22-13 30 0C22 13 8 13 0 0Z" fill="${c}"/><path d="M2 0H24" stroke="#6d805f" fill="none"/>`);
+const rose=(x,y,s,c="#d99a9e")=>g(x,y,s,x%60,`<circle r="22" fill="${c}"/><g fill="none" stroke="#a9696f" stroke-width="1.6" stroke-linecap="round"><path d="M-17 4C-15 20 12 22 18 3M16-10C6-23-14-19-16-5M-10 8C-2 16 12 10 11-1M8-9C-1-15-11-8-8 1M-3 1C-2-5 7-4 4 2"/></g>`);
+const lily=(x,y,s,r)=>g(x,y,s,r,[0,60,120,180,240,300].map(a=>`<path transform="rotate(${a})" d="M0 0C-13-12-10-27 0-38C10-27 13-12 0 0Z" fill="#fffaf2" stroke="#c9a9a2"/>`).join("")+`<circle r="4" fill="#c98a4b"/>`);
+const stem=(d,w)=>`<path d="${d}" fill="none" stroke="#6f8261" stroke-width="${w}" stroke-linecap="round"/>`;
+const ring=(n,f)=>Array.from({length:n},(_,i)=>f(i*360/n)).join("");
+const petal=(a,l,w,f,e)=>`<path transform="rotate(${a})" d="M0 0C${-w} ${-l*.4} ${-w} ${-l} 0 ${-l}C${w} ${-l} ${w} ${-l*.4} 0 0Z" fill="${f}" stroke="${e}" stroke-width=".8"/>`;
+const mum=(x,y,s,c="#f0c9a8",c2="#f6dcc4",c3="#f9e8d6")=>g(x,y,s,x%50,[[30,7,18,c],[23,6,14,c2],[16,5,11,c],[9,4,8,c3]].map(([l,w,n,f],k)=>ring(n,a=>petal(a+k*11,l,w,f,"#c99672"))).join(""));
+const peony=(x,y,s)=>g(x,y,s,y%70,[[34,22,7,"#f3d3d5"],[25,18,6,"#ecc0c5"],[17,13,5,"#f6dcdd"]].map(([l,w,n,f],k)=>ring(n,a=>petal(a+k*25,l,w,f,"#c9949b"))).join("")+`<circle r="5" fill="#e4bd73"/>`);
+const ranunculus=(x,y,s)=>g(x,y,s,0,[19,15,11,7,3].map((r,i)=>`<circle cx="${i%2}" cy="${-i*.6}" r="${r}" fill="${i%2?"#fbe9e2":"#efb9a6"}" stroke="#c98a7a" stroke-width=".9"/>`).join(""));
+const dragon=(x,y,s,r)=>g(x,y,s,r,stem("M0 0Q4-35 0-70",2)+Array.from({length:22},(_,i)=>{const h=10+i*3,d=i%2?1:-1,w=17*(1-i/26);return `<path d="M0 ${-h}q${d*w*.7} -2 ${d*w} -13q${-d*w*.2} 10 ${-d*w} 17Z" fill="${["#8f2f3f","#a8434c","#bd5a5a"][i%3]}"/>`}).join(""));
+const breath=(x,y,s,r)=>g(x,y,s,r,Array.from({length:9},(_,i)=>{const ex=(i-4)*9,ey=-28-(i*17)%26;return stem(`M0 0Q${ex*.3} ${ey*.6} ${ex} ${ey}`,.8)+`<circle cx="${ex}" cy="${ey}" r="3.4" fill="#fff" stroke="#cfc6b6"/>`}).join(""));
+const spot=(d,r)=>[300+r*Math.cos(d*Math.PI/180),300+r*Math.sin(d*Math.PI/180)];
+let crown="";
+for(let a=184;a<=356;a+=8)crown+=leaf(...spot(a,232),a+(a%16?40:140),1.4,a%16?"#8c9d79":"#a9b594");
+for(let a=190,i=0;a<=350;a+=16,i++)crown+=dragon(...spot(a,240),.65,a+90+(i%2?35:-35))+breath(...spot(a+8,225),.8,a+90);
+const heads=[mum,rose,peony,ranunculus,lily];
+for(let a=182,i=0;a<=358;a+=8,i++)crown+=heads[i%5](...spot(a,i%2?248:218),[.9,.95,.85,1,.75][i%5],heads[i%5]===lily?a:undefined);
+[200,232,270,308,340].forEach((a,i)=>crown+=[rose,mum,peony,mum,rose][i](...spot(a,232),i===2?1.3:1.05));
+crown+=[215,253,289,325].map(a=>mum(...spot(a,236),.75,"#e0ae3a","#edc75c","#f6dc8c")).join("");
+const band=`<path d="M40 370V300A260 260 0 0 1 560 300V370H500V300A200 200 0 0 0 100 300V370Z" fill="#ece6d8" stroke="#bdb39e" stroke-width="1.5"/>`;
+document.getElementById("arch").innerHTML=band+`<g class="hang">${crown}</g>`;
+</script>
+
+</body>
+</html>
