@@ -7,9 +7,6 @@
 <meta name="robots" content="noindex">
 <title>You’re invited | Madison &amp; Mitchell</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-<link rel="icon" href="/images/favicon.ico" sizes="48x48">
-<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <style>
 body{margin:0;color:#55684a;text-align:center;font:500 1.3rem/1.45 "Cormorant Garamond",Palatino,Georgia,serif;
  background:radial-gradient(ellipse at 0 0,rgba(223,165,176,.34),transparent 60%),radial-gradient(ellipse at 100% 45%,rgba(230,175,187,.24),transparent 55%),radial-gradient(ellipse at 100% 100%,rgba(137,152,121,.25),transparent 55%),#f8ebea;min-height:100svh}
@@ -60,7 +57,16 @@ h1{font-size:clamp(2.4rem,min(17vw,9svh),5.2rem)}
 svg#lights{top:0}
 .card{padding-bottom:3rem}
 .card:has(#lights){padding-top:5.5rem;padding-bottom:2rem}
+.ask{margin:.3rem 0 0}
+.more{margin:.3rem 0 0}
+#show{font:600 1.15rem "Cormorant Garamond",Georgia,serif;color:#46563e;background:#fde3e3;border:0;border-radius:2rem;padding:.3rem 1.3rem;cursor:pointer}
+#show:focus-visible{outline:2px solid #ffe3a3;outline-offset:3px}
+#msg{display:block;font-size:1rem;line-height:1.1}
+#msg:empty{display:none}
 </style>
+    <link rel="icon" href="/images/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 </head>
 <body>
 <main>
@@ -74,6 +80,7 @@ svg#lights{top:0}
 <p><strong>Venue to be announced</strong>Address to follow</p>
 <p>Dress code and RSVP details coming soon</p>
 </section>
+<p class="ask"><button id="show" type="button">Show the details</button><span id="msg" role="status"></span></p>
 <p class="more"><a href="#stay">Where to stay</a></p>
 </div></div>
 <div class="page"><div class="card" id="stay">
@@ -89,5 +96,33 @@ svg#lights{top:0}
 </div></div>
 </main>
 
+<script>
+// Paste your Worker's address between the quotes
+const DETAILS_URL = "reception-invite.mamontanio.workers.dev";
+const show = document.getElementById("show"), msg = document.getElementById("msg");
+const el = (tag, text) => { const e = document.createElement(tag); e.textContent = text || ""; return e; };
+const line = (title, text) => { const p = el("p"); p.append(el("strong", title), text || ""); return p; };
+show.addEventListener("click", async () => {
+  if (!DETAILS_URL) { msg.textContent = "The details aren’t connected yet."; return; }
+  show.disabled = true; msg.textContent = "Getting the details…";
+  try {
+    const res = await fetch(DETAILS_URL);
+    if (!res.ok) throw new Error(res.status);
+    const d = await res.json();
+    document.getElementById("details").replaceChildren(
+      line(d.date, d.time), line(d.venue, d.address),
+      el("p", d.dressCode), el("p", d.rsvp));
+    const stay = document.querySelector(".stay");
+    stay.replaceChildren(el("h2", "Where to stay"), ...(d.hotels || []).map(x => {
+      const p = line(x.name, x.note);
+      if (/^https:\/\//.test(x.link)) { const a = el("a", "Book a room"); a.href = x.link; p.append(el("br"), a); }
+      return p;
+    }));
+    show.remove(); msg.textContent = "";
+  } catch (e) {
+    show.disabled = false; msg.textContent = "We couldn’t load the details. Please try again.";
+  }
+});
+</script>
 </body>
 </html>
